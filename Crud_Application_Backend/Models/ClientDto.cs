@@ -20,4 +20,4 @@ namespace Crud_Application_Backend.Models
         public string Status { get; set; } = "";
         }
     }
-}
+

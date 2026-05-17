@@ -22,7 +22,7 @@ namespace Crud_Application_Backend.Controllers
         [HttpGet]
         public List<Client> GetClients()
         {
-            return _context.Clients.OrderByDescending(c => c.Id).ToList();
+            return _context.Clients.OrderByDescending(c => c.Id).Take(12).ToList();
 
         }
 
@@ -42,7 +42,7 @@ namespace Crud_Application_Backend.Controllers
         }
 
         [HttpPost]
-        public IActionResult CreateClient(Client dto)
+        public IActionResult CreateClient(ClientDto dto)
         {
             if (!ModelState.IsValid)
             {
@@ -74,12 +74,11 @@ namespace Crud_Application_Backend.Controllers
 
             _context.SaveChanges();
 
-            return CreatedAtAction(nameof(GetByIdClient), new { id = data.Id }, data);
-        }
-
+            return Ok(data);
+}
 
         [HttpPut("{id}")]
-        public IActionResult EditClient(int id, Client dto)
+        public IActionResult EditClient(int id, ClientDto dto)
         {
             var otherClient = _context.Clients.FirstOrDefault(c => c.Id != id && c.Email == dto.Email);
             if (otherClient != null)
@@ -101,6 +100,7 @@ namespace Crud_Application_Backend.Controllers
             client.Phone = dto.Phone;
             client.Address = dto.Address;
             client.Status = dto.Status;
+            client.CreatedAt = DateTime.Now;
 
             _context.SaveChanges(); //save changes/
             return Ok(client);

@@ -7,6 +7,7 @@ namespace Crud_Application_Backend.Models
     [Index("Email", IsUnique = true)]
     public class Client
     {
+     
         public int Id { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }
