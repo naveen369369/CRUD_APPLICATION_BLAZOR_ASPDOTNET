@@ -47,11 +47,4 @@ else
   </table>  
 }
 
-@code {
-    private List<Client>? clients;
 
-    protected override async Task OnInitializedAsync()
-    {
-        clients = await Http.GetFromJsonAsync<List<Client>>("https://localhost:3000/api/Client");
-    }
-}
