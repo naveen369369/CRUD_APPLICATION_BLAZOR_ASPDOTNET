@@ -1,0 +1,161 @@
+﻿/* =========================
+   PAGE
+========================= */
+
+.create-client-page {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background-color: #f8fafc;
+    min-height: 100vh;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.form-card {
+    width: 100%;
+    max-width: 750px;
+    background: white;
+    border-radius: 22px;
+    padding: 2rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.form-header {
+    margin-bottom: 2rem;
+}
+
+    .form-header h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 0.3rem;
+    }
+
+    .form-header p {
+        color: #6b7280;
+        margin: 0;
+    }
+
+/* =========================
+   FORM GROUP
+========================= */
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.6rem;
+        font-weight: 600;
+        color: #374151;
+    }
+
+/* =========================
+   INPUTS
+========================= */
+
+.form-control,
+.form-select {
+    border-radius: 12px;
+    min-height: 50px;
+    border: 1px solid #d1d5db;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+}
+
+/* TEXTAREA */
+
+textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* FOCUS */
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 0.15rem rgba(37,99,235,0.2);
+}
+
+/* =========================
+   VALIDATION
+========================= */
+
+.validation-message {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.submit-btn,
+.cancel-btn {
+    flex: 1;
+    min-height: 48px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* =========================
+   MOBILE VIEW
+========================= */
+
+@media (max-width: 768px) {
+
+    .create-client-page {
+        padding: 1rem 0.7rem;
+    }
+
+    .form-card {
+        padding: 1.3rem;
+        border-radius: 18px;
+    }
+
+    .form-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .submit-btn,
+    .cancel-btn {
+        width: 100%;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 0.9rem;
+    }
+}
+
+/* =========================
+   TABLET VIEW
+========================= */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .form-card {
+        max-width: 90%;
+    }
+}

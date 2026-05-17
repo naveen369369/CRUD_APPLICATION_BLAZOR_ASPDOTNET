@@ -1,32 +1,46 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
+﻿<div class="top-row navbar navbar-dark px-3">
     <div class="container-fluid">
-        <a class="navbar-brand" href="">CRUD_APPLICATION</a>
-        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
+        <a class="navbar-brand fw-bold" href="">
+            CRUD_APPLICATION
+        </a>
+
+        <button class="navbar-toggler border-0"
+                title="Navigation menu"
+                @onclick="ToggleNavMenu">
             <span class="navbar-toggler-icon"></span>
         </button>
     </div>
 </div>
 
-<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
-    <nav class="flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
+<div class="@NavMenuCssClass sidebar-menu">
+    <nav class="nav flex-column">
+
+        <div class="nav-item">
+            <NavLink class="nav-link"
+                     href=""
+                     Match="NavLinkMatch.All">
+                <i class="bi bi-house-door-fill me-2"></i>
+                Home
             </NavLink>
         </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="Clients">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> DashBoard
+
+        <div class="nav-item">
+            <NavLink class="nav-link"
+                     href="Clients">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
             </NavLink>
         </div>
-        
+
     </nav>
 </div>
 
 @code {
+
     private bool collapseNavMenu = true;
 
-    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+    private string? NavMenuCssClass
+        => collapseNavMenu ? "collapse" : "show";
 
     private void ToggleNavMenu()
     {

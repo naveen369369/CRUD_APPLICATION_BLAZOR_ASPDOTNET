@@ -1,4 +1,5 @@
 ﻿using CRUD_APPLICATION.Models;
+using Microsoft.AspNetCore.Components;
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
@@ -21,6 +22,7 @@ namespace CRUD_APPLICATION.Pages.Clients
             else
             {
                 var strResponse = await response.Content.ReadAsStringAsync();
+
                 try
                 {
                     Console.WriteLine("Json Response: \n" + strResponse);
@@ -32,6 +34,26 @@ namespace CRUD_APPLICATION.Pages.Clients
                 {
                     Console.WriteLine("Exception: " + ex.Message);
                 }
+            }
+        }
+
+        private void LimitPhoneLength(ChangeEventArgs e)
+        {
+            if (e.Value != null)
+            {
+                // Keep only digits
+                var numbersOnly = new string(
+                    e.Value.ToString()!
+                    .Where(char.IsDigit)
+                    .ToArray());
+
+                // Limit to 10 digits
+                if (numbersOnly.Length > 10)
+                {
+                    numbersOnly = numbersOnly[..10];
+                }
+
+                clientData.Phone = numbersOnly;
             }
         }
     }

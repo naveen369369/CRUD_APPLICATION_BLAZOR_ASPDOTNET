@@ -54,6 +54,28 @@ namespace CRUD_APPLICATION.Pages.Clients
                 {
                     Console.WriteLine("Exception: " + ex.Message);
                 }
+
+
+            }
+        }
+
+        private void LimitPhoneLength(ChangeEventArgs e)
+        {
+            if (e.Value != null)
+            {
+                // Keep only digits
+                var numbersOnly = new string(
+                    e.Value.ToString()!
+                    .Where(char.IsDigit)
+                    .ToArray());
+
+                // Limit to 10 digits
+                if (numbersOnly.Length > 10)
+                {
+                    numbersOnly = numbersOnly[..10];
+                }
+
+                clientData.Phone = numbersOnly;
             }
         }
     }

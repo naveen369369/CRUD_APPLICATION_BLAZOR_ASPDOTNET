@@ -3,48 +3,95 @@
 @using System.Net.Http.Json
 @inject HttpClient Http
 
-<h1 class="text-center mb-3">List of Clients</h1>
-<a class="btn btn-primary mb-3" href="/Clients/Create">New Client</a>
-@if (clients == null)
-{
-    <p><em>Loading...</em></p>
-}
-else
-{
-  <table class="table">
-      <thead>
-          <tr>
-                <th>ID</th>
-                <th>FirstName</th>
-                <th>LastName</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Address</th>
-                <th>Status</th>
-                <th>Created At</th>
-                <th>Action</th>
-          </tr>
-      </thead>
-      <tbody>
-            @foreach(var client in clients)
-            {
-                <tr>
-                    <td>@client.Id</td>
-                    <td>@client.FirstName</td>
-                    <td>@client.LastName</td>
-                    <td>@client.Email</td>
-                    <td>@client.Phone</td>
-                    <td>@client.Address</td>
-                    <td>@client.Status</td>
-                    <td>@client.CreatedAt.ToShortDateString()</td>
-                    <td style="white-space:nowrap">
-                        <a class="btn btn-primary btn-sm" href="/Clients/Edit/@client.Id">Edit</a>
-                        <a class="btn btn-danger btn-sm" href="/Clients/Delete/@client.Id">Delete</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-  </table>  
-}
+<div class="clients-page">
 
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
 
+        <h2 class="page-title">
+            List of Clients
+        </h2>
+
+        <a class="btn btn-primary create-btn"
+               href="/Clients/Create">
+            + New Client
+        </a>
+
+    </div>
+
+    @if (clients == null)
+    {
+        <div class="loading-container">
+            <div class="spinner-border text-primary"></div>
+            <p class="mt-2">Loading Clients...</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive custom-table-wrapper">
+
+            <table class="table custom-table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var client in clients)
+                    {
+                        <tr>
+
+                            <td>@client.Id</td>
+                            <td>@client.FirstName</td>
+                            <td>@client.LastName</td>
+                            <td>@client.Email</td>
+                            <td>@client.Phone</td>
+                            <td>@client.Address</td>
+                            <td>
+                                <span class="status-badge">
+                                    @client.Status
+                                </span>
+                            </td>
+                            <td>
+                                @client.CreatedAt.ToShortDateString()
+                            </td>
+
+                            <td class="text-center">
+
+                                <div class="action-buttons">
+
+                                    <a class="btn btn-sm btn-primary"
+                                           href="/Clients/Edit/@client.Id">
+                                        Edit
+                                    </a>
+
+                                    <a class="btn btn-sm btn-danger"
+                                           href="/Clients/Delete/@client.Id">
+                                        Delete
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

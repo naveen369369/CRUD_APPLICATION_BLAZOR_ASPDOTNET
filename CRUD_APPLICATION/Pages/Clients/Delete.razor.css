@@ -1,0 +1,130 @@
+﻿/* =========================
+   PAGE
+========================= */
+
+.delete-page {
+    min-height: 100vh;
+    background-color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.delete-card {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   ICON
+========================= */
+
+.delete-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background-color: #fee2e2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.delete-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 1rem;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.delete-message {
+    color: #4b5563;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+/* =========================
+   WARNING BOX
+========================= */
+
+.warning-box {
+    background-color: #fff7ed;
+    color: #c2410c;
+    padding: 1rem;
+    border-radius: 14px;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+}
+
+.delete-btn,
+.cancel-btn {
+    flex: 1;
+    min-height: 48px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* =========================
+   MOBILE VIEW
+========================= */
+
+@media (max-width: 768px) {
+
+    .delete-card {
+        padding: 2rem 1.2rem;
+        border-radius: 18px;
+    }
+
+    .delete-title {
+        font-size: 1.5rem;
+    }
+
+    .delete-message {
+        font-size: 0.95rem;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .delete-btn,
+    .cancel-btn {
+        width: 100%;
+    }
+
+    .delete-icon {
+        width: 75px;
+        height: 75px;
+        font-size: 2rem;
+    }
+}

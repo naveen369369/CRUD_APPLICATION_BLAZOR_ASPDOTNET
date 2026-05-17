@@ -1,11 +1,49 @@
 ﻿@page "/Clients/Delete/{Id:int}"
-@using static System.Net.WebRequestMethods
+
 @inject HttpClient Http
 @inject NavigationManager navManager
- 
-<h1 class="mb-3">Delete Client</h1>
-<p>Are you sure want to Delete Client with ID @Id</p>
-<button class="btn btn-danger" @onclick="DeleteClient">Delete</button>
-<a class="btn btn-secondary" href="/clients">Cancel</a>
+
+<div class="delete-page">
+
+    <div class="delete-card">
 
 
+        <div class="delete-icon">
+            <span>🗑️</span>
+        </div>
+
+
+        <h2 class="delete-title">
+            Delete Client
+        </h2>
+
+
+
+        <p class="delete-message">
+            Are you sure you want to delete the client with ID
+            <strong>#@Id</strong> ?
+        </p>
+
+     
+        <div class="warning-box">
+            This action cannot be undone.
+        </div>
+
+
+        <div class="button-group">
+
+            <button class="btn btn-danger delete-btn"
+                    @onclick="DeleteClient">
+                Delete
+            </button>
+
+            <a class="btn btn-outline-secondary cancel-btn"
+                   href="/Clients">
+                Cancel
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
