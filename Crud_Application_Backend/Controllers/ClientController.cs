@@ -102,7 +102,7 @@ namespace Crud_Application_Backend.Controllers
             client.Address = dto.Address;
             client.Status = dto.Status;
 
-            _context.SaveChanges(); //save changes
+            _context.SaveChanges(); //save changes/
             return Ok(client);
 
         }
