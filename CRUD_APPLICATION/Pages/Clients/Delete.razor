@@ -12,13 +12,14 @@
     [Parameter]
     public int Id { get; set; }
 
-  private async Task DeleteClient()
+    private async Task DeleteClient()
     {
-
-        var response = await Http.DeleteAsync("https://localhost:3000/api/Client/" + Id);
-
-        navManager.NavigateTo("/Clients");
+      
         
-       
+            var response = await Http.DeleteAsync("https://localhost:3000/api/Client/" + Id);
+
+            navManager.NavigateTo("/Clients"); //NAvigations
+  
+
     }
 }
